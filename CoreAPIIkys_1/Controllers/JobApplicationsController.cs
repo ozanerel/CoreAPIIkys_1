@@ -1,8 +1,11 @@
 ﻿using CoreAPIIkys_1.Models.ContextClasses;
 using CoreAPIIkys_1.Models.Entities;
+using CoreAPIIkys_1.Models.Enums;
 using CoreAPIIkys_1.Models.RequestModels;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoreAPIIkys_1.Controllers
 {
@@ -16,43 +19,91 @@ namespace CoreAPIIkys_1.Controllers
             _context = context;
         }
 
+
+        //Misafir kullanıcı iş başvurusu 
         [HttpPost]
-        public async Task<IActionResult> Create(JobApplicationCreateRequest request)
+        public async Task<IActionResult> Create([FromForm] JobApplicationCreateRequest request)
         {
             if (!ModelState.IsValid)
-            {
                 return BadRequest(ModelState);
-            }
 
-            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/cv");
+            string fileName = null;
 
-            if (!Directory.Exists(uploadsFolder))
+            if (request.CvFilePath != null)
             {
-                Directory.CreateDirectory(uploadsFolder);
+                var uploads = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/cv");
+                Directory.CreateDirectory(uploads);
+
+                fileName = Guid.NewGuid() + Path.GetExtension(request.CvFilePath.FileName);
+                var filePath = Path.Combine(uploads, fileName);
+
+                using var stream = new FileStream(filePath, FileMode.Create);
+                await request.CvFilePath.CopyToAsync(stream);
             }
 
-            string filename = $"{Guid.NewGuid}_{request.CvFilePath.FileName}";
-            string filePath = Path.Combine(uploadsFolder, filename);
-
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                await request.CvFilePath.CopyToAsync(fileStream);
-            }
-
-            var jobApplication = new JobApplication 
+            JobApplication jobApplication = new JobApplication
             {
                 ApplicantName = request.ApplicantName,
                 Email = request.Email,
                 PhoneNumber = request.PhoneNumber,
                 PositionId = request.PositionId,
                 PrivacyAccepted = request.PrivacyAccepted,
-                CvFilePath = "/uploads/cv/" + filename
+                CvFilePath = fileName,
+                //ApplicateDate = DateTime.Now,
+                ApplicationStatus = ApplicationStatus.Pending
             };
 
             _context.jobApplications.Add(jobApplication);
             await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Başvuru başarıyla alınmıştır." });
+            return Ok();
+        }
+
+
+        //Admin tüm başvurular
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var applications = await _context.jobApplications.ToListAsync();
+            return Ok(applications);
+        }
+
+        //Admin tek başvuru
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var application = await _context.jobApplications.FirstOrDefaultAsync(x => x.Id == id);
+            if (application == null)
+                return NotFound();
+            return Ok(application);
+        }
+
+        //Admin başvuru onaylama
+        [HttpPut("{id}/approve")]
+        public async Task<IActionResult> Approve(int id)
+        {
+            var application = await _context.jobApplications.FindAsync(id);
+            if (application == null)
+                return NotFound();
+            application.ApplicationStatus = ApplicationStatus.Approved;
+            application.UpdatedDate = DateTime.Now;
+            await _context.SaveChangesAsync();
+            return Ok("Başvuru onaylandı!");
+        }
+
+        //Admin başvuru reddetme
+        [HttpPut("{id}/reject")]
+        public async Task<IActionResult> Reject(int id)
+        {
+            var application = await _context.jobApplications.FindAsync(id);
+            if (application == null)
+                return NotFound();
+            application.ApplicationStatus = ApplicationStatus.Rejected;
+            application.UpdatedDate = DateTime.Now;
+            await _context.SaveChangesAsync();
+            return Ok("Başvuru reddedildi!");
         }
     }
 }
+
+
