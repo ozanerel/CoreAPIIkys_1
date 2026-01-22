@@ -4,6 +4,8 @@ namespace CoreAPIIkys_1.Models.RequestModels
 {
     public class JobApplicationCreateRequest
     {
+
+        //Misafir kullanıcı iş başvurusu için gerekli alanlar
         [Required]
         public string ApplicantName { get; set; }
         [Required, EmailAddress]

@@ -80,14 +80,26 @@ namespace CoreAPIIkys_1.Controllers
 
         //Admin başvuru onaylama
         [HttpPut("{id}/approve")]
-        public async Task<IActionResult> Approve(int id)
+        public async Task<IActionResult> Approve(int id, [FromBody] JobApplicationApproveRequest request)
         {
             var application = await _context.jobApplications.FindAsync(id);
             if (application == null)
                 return NotFound();
+
+            //Admin doldurur
+            application.TCKN = request.TCKN;
+            application.BirthDate = request.BirthDate;
+            application.Salary = request.Salary;
+            application.Gender = request.Gender;
+            application.MaritalStatus = request.MaritalStatus;
+            application.JobType = request.JobType;
+
+
             application.ApplicationStatus = ApplicationStatus.Approved;
             application.UpdatedDate = DateTime.Now;
+
             await _context.SaveChangesAsync();
+
             return Ok("Başvuru onaylandı!");
         }
 

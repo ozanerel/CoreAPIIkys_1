@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CoreAPIIkys_1.Migrations
 {
     /// <inheritdoc />
-    public partial class MgApi : Migration
+    public partial class Mg1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -23,6 +23,12 @@ namespace CoreAPIIkys_1.Migrations
                     PositionId = table.Column<int>(type: "int", nullable: false),
                     PrivacyAccepted = table.Column<bool>(type: "bit", nullable: false),
                     CvFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TCKN = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    BirthDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Salary = table.Column<decimal>(type: "decimal(18,2)", nullable: true),
+                    Gender = table.Column<int>(type: "int", nullable: true),
+                    MaritalStatus = table.Column<int>(type: "int", nullable: true),
+                    JobType = table.Column<int>(type: "int", nullable: true),
                     ApplicationStatus = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -36,8 +42,8 @@ namespace CoreAPIIkys_1.Migrations
 
             migrationBuilder.InsertData(
                 table: "jobApplications",
-                columns: new[] { "Id", "ApplicantName", "ApplicationStatus", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "PhoneNumber", "PositionId", "PrivacyAccepted", "Status", "UpdatedDate" },
-                values: new object[] { 1, "Mehmet Demir", 1, new DateTime(2026, 1, 20, 2, 39, 36, 583, DateTimeKind.Local).AddTicks(6001), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", "05001112233", 2, false, 1, null });
+                columns: new[] { "Id", "ApplicantName", "ApplicationStatus", "BirthDate", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "Gender", "JobType", "MaritalStatus", "PhoneNumber", "PositionId", "PrivacyAccepted", "Salary", "Status", "TCKN", "UpdatedDate" },
+                values: new object[] { 1, "Mehmet Demir", 1, null, new DateTime(2026, 1, 23, 0, 52, 11, 143, DateTimeKind.Local).AddTicks(5184), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", null, null, null, "05001112233", 2, false, null, 1, null, null });
         }
 
         /// <inheritdoc />

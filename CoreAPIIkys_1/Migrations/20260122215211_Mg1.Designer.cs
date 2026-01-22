@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CoreAPIIkys_1.Migrations
 {
     [DbContext(typeof(MyContext))]
-    [Migration("20260119233936_MgApi")]
-    partial class MgApi
+    [Migration("20260122215211_Mg1")]
+    partial class Mg1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -40,6 +40,9 @@ namespace CoreAPIIkys_1.Migrations
                     b.Property<int>("ApplicationStatus")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -54,6 +57,15 @@ namespace CoreAPIIkys_1.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("Gender")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("JobType")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MaritalStatus")
+                        .HasColumnType("int");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -64,8 +76,14 @@ namespace CoreAPIIkys_1.Migrations
                     b.Property<bool>("PrivacyAccepted")
                         .HasColumnType("bit");
 
+                    b.Property<decimal?>("Salary")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
+
+                    b.Property<string>("TCKN")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
@@ -80,7 +98,7 @@ namespace CoreAPIIkys_1.Migrations
                             Id = 1,
                             ApplicantName = "Mehmet Demir",
                             ApplicationStatus = 1,
-                            CreatedDate = new DateTime(2026, 1, 20, 2, 39, 36, 583, DateTimeKind.Local).AddTicks(6001),
+                            CreatedDate = new DateTime(2026, 1, 23, 0, 52, 11, 143, DateTimeKind.Local).AddTicks(5184),
                             CvFilePath = "CVs/MehmetDemir.pdf",
                             Email = "mehmet@example.com",
                             PhoneNumber = "05001112233",
