@@ -46,6 +46,7 @@ namespace CoreAPIIkys_1.Controllers
                 ApplicantName = request.ApplicantName,
                 Email = request.Email,
                 PhoneNumber = request.PhoneNumber,
+                Address = request.Address,
                 PositionId = request.PositionId,
                 PrivacyAccepted = request.PrivacyAccepted,
                 CvFilePath = fileName,

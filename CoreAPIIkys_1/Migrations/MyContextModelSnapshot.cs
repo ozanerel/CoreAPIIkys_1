@@ -30,6 +30,10 @@ namespace CoreAPIIkys_1.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ApplicantName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -93,9 +97,10 @@ namespace CoreAPIIkys_1.Migrations
                         new
                         {
                             Id = 1,
+                            Address = "Istanbul, Turkey",
                             ApplicantName = "Mehmet Demir",
                             ApplicationStatus = 1,
-                            CreatedDate = new DateTime(2026, 1, 23, 0, 52, 11, 143, DateTimeKind.Local).AddTicks(5184),
+                            CreatedDate = new DateTime(2026, 1, 31, 1, 7, 29, 715, DateTimeKind.Local).AddTicks(2060),
                             CvFilePath = "CVs/MehmetDemir.pdf",
                             Email = "mehmet@example.com",
                             PhoneNumber = "05001112233",

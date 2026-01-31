@@ -14,6 +14,7 @@ namespace CoreAPIIkys_1.Models.SeedHandling
                 ApplicantName = "Mehmet Demir",
                 Email = "mehmet@example.com",
                 PhoneNumber = "05001112233",
+                Address = "Istanbul, Turkey",
                 ApplicationStatus = ApplicationStatus.Pending,
                 CvFilePath = "CVs/MehmetDemir.pdf",
                 PositionId = 2

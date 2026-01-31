@@ -20,6 +20,7 @@ namespace CoreAPIIkys_1.Migrations
                     ApplicantName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PositionId = table.Column<int>(type: "int", nullable: false),
                     PrivacyAccepted = table.Column<bool>(type: "bit", nullable: false),
                     CvFilePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -42,8 +43,8 @@ namespace CoreAPIIkys_1.Migrations
 
             migrationBuilder.InsertData(
                 table: "jobApplications",
-                columns: new[] { "Id", "ApplicantName", "ApplicationStatus", "BirthDate", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "Gender", "JobType", "MaritalStatus", "PhoneNumber", "PositionId", "PrivacyAccepted", "Salary", "Status", "TCKN", "UpdatedDate" },
-                values: new object[] { 1, "Mehmet Demir", 1, null, new DateTime(2026, 1, 23, 0, 52, 11, 143, DateTimeKind.Local).AddTicks(5184), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", null, null, null, "05001112233", 2, false, null, 1, null, null });
+                columns: new[] { "Id", "Address", "ApplicantName", "ApplicationStatus", "BirthDate", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "Gender", "JobType", "MaritalStatus", "PhoneNumber", "PositionId", "PrivacyAccepted", "Salary", "Status", "TCKN", "UpdatedDate" },
+                values: new object[] { 1, "Istanbul, Turkey", "Mehmet Demir", 1, null, new DateTime(2026, 1, 31, 1, 7, 29, 715, DateTimeKind.Local).AddTicks(2060), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", null, null, null, "05001112233", 2, false, null, 1, null, null });
         }
 
         /// <inheritdoc />
