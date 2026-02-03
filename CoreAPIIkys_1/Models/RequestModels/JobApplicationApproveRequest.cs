@@ -19,5 +19,10 @@ namespace CoreAPIIkys_1.Models.RequestModels
         public MaritalStatus MaritalStatus { get; set; }
         [Required]
         public JobType JobType { get; set; }
+
+        [Required]
+        public int BranchId { get; set; }
+        //[Required]
+        //public int DepartmantId { get; set; }
     }
 }

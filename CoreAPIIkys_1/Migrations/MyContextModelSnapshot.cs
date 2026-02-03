@@ -44,6 +44,9 @@ namespace CoreAPIIkys_1.Migrations
                     b.Property<DateTime?>("BirthDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -100,7 +103,8 @@ namespace CoreAPIIkys_1.Migrations
                             Address = "Istanbul, Turkey",
                             ApplicantName = "Mehmet Demir",
                             ApplicationStatus = 1,
-                            CreatedDate = new DateTime(2026, 1, 31, 1, 7, 29, 715, DateTimeKind.Local).AddTicks(2060),
+                            BranchId = 0,
+                            CreatedDate = new DateTime(2026, 2, 3, 19, 14, 46, 571, DateTimeKind.Local).AddTicks(1429),
                             CvFilePath = "CVs/MehmetDemir.pdf",
                             Email = "mehmet@example.com",
                             PhoneNumber = "05001112233",

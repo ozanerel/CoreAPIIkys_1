@@ -30,6 +30,7 @@ namespace CoreAPIIkys_1.Migrations
                     Gender = table.Column<int>(type: "int", nullable: true),
                     MaritalStatus = table.Column<int>(type: "int", nullable: true),
                     JobType = table.Column<int>(type: "int", nullable: true),
+                    BranchId = table.Column<int>(type: "int", nullable: false),
                     ApplicationStatus = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -43,8 +44,8 @@ namespace CoreAPIIkys_1.Migrations
 
             migrationBuilder.InsertData(
                 table: "jobApplications",
-                columns: new[] { "Id", "Address", "ApplicantName", "ApplicationStatus", "BirthDate", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "Gender", "JobType", "MaritalStatus", "PhoneNumber", "PositionId", "PrivacyAccepted", "Salary", "Status", "TCKN", "UpdatedDate" },
-                values: new object[] { 1, "Istanbul, Turkey", "Mehmet Demir", 1, null, new DateTime(2026, 1, 31, 1, 7, 29, 715, DateTimeKind.Local).AddTicks(2060), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", null, null, null, "05001112233", 2, false, null, 1, null, null });
+                columns: new[] { "Id", "Address", "ApplicantName", "ApplicationStatus", "BirthDate", "BranchId", "CreatedDate", "CvFilePath", "DeletedDate", "Email", "Gender", "JobType", "MaritalStatus", "PhoneNumber", "PositionId", "PrivacyAccepted", "Salary", "Status", "TCKN", "UpdatedDate" },
+                values: new object[] { 1, "Istanbul, Turkey", "Mehmet Demir", 1, null, 0, new DateTime(2026, 2, 3, 19, 14, 46, 571, DateTimeKind.Local).AddTicks(1429), "CVs/MehmetDemir.pdf", null, "mehmet@example.com", null, null, null, "05001112233", 2, false, null, 1, null, null });
         }
 
         /// <inheritdoc />

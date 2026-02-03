@@ -50,6 +50,7 @@ namespace CoreAPIIkys_1.Controllers
                 PositionId = request.PositionId,
                 PrivacyAccepted = request.PrivacyAccepted,
                 CvFilePath = fileName,
+                BranchId = 0, //Admin dolduracak
                 //ApplicateDate = DateTime.Now,
                 ApplicationStatus = ApplicationStatus.Pending
             };
@@ -83,6 +84,11 @@ namespace CoreAPIIkys_1.Controllers
         [HttpPut("{id}/approve")]
         public async Task<IActionResult> Approve(int id, [FromBody] JobApplicationApproveRequest request)
         {
+            //if (!ModelState.IsValid)
+            //{
+            //    return BadRequest(ModelState);
+            //}
+
             var application = await _context.jobApplications.FindAsync(id);
             if (application == null)
                 return NotFound();
@@ -94,7 +100,7 @@ namespace CoreAPIIkys_1.Controllers
             application.Gender = request.Gender;
             application.MaritalStatus = request.MaritalStatus;
             application.JobType = request.JobType;
-
+            application.BranchId = request.BranchId;
 
             application.ApplicationStatus = ApplicationStatus.Approved;
             application.UpdatedDate = DateTime.Now;

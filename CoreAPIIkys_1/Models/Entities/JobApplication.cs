@@ -22,6 +22,7 @@ namespace CoreAPIIkys_1.Models.Entities
         public Gender? Gender { get; set; }
         public MaritalStatus? MaritalStatus { get; set; }
         public JobType? JobType { get; set; }
+        public int BranchId { get; set; }
 
         public ApplicationStatus ApplicationStatus { get; set; }
     }
